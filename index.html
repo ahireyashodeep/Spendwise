@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpendWise | Smart Money Manager</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap');
+
+:root {
+  --bg: #0c1020;
+  --panel: #151b30;
+  --panel2: #1b2340;
+  --text: #f4f5ff;
+  --muted: #8993b2;
+  --purple: #9875ff;
+  --cyan: #55d6d1;
+  --border: rgba(255,255,255,.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+button, input, select { font: inherit; }
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  background: #101629;
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.logo {
+  font: 800 26px 'Outfit', sans-serif;
+  margin: 0 0 40px 8px;
+  letter-spacing: -.8px;
+}
+
+.logo span { color: var(--purple); }
+
+.nav-title {
+  color: #687391;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin: 25px 12px 12px;
+}
+
+.nav-link {
+  display: block;
+  color: #a1abc7;
+  text-decoration: none;
+  padding: 13px 14px;
+  margin: 5px 0;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: white;
+  background: linear-gradient(110deg, #7353db, #533ca5);
+}
+
+.main {
+  flex: 1;
+  padding: 35px;
+  max-width: 1500px;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 32px;
+}
+
+h1 {
+  font: 700 29px 'Outfit', sans-serif;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.date-label {
+  padding: 11px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: #c5cbe0;
+  font-size: 13px;
+}
+
+.section-heading {
+  font: 600 18px 'Outfit', sans-serif;
+  margin: 28px 0 17px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 22px;
+  min-width: 0;
+  transition: border-color .2s;
+}
+
+.card:hover { border-color: rgba(152,117,255,.22); }
+
+.metric-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.metric-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(152,117,255,.14);
+  font-size: 19px;
+}
+
+.metric-value {
+  font: 700 29px 'Outfit', sans-serif;
+  margin: 17px 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.metric-foot {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.purple { color: var(--purple); }
+.green { color: var(--cyan); }
+.red { color: #ff758e; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+}
+
+.equal-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stacked-form {
+  display: grid;
+  gap: 12px;
+}
+
+.stacked-form label {
+  display: grid;
+  gap: 7px;
+  color: #c5cbe0;
+  font-size: 12px;
+}
+
+.stacked-form input {
+  width: 100%;
+  flex: initial;
+}
+
+input, select {
+  background: #10172a;
+  border: 1px solid #303a58;
+  color: white;
+  border-radius: 9px;
+  padding: 13px;
+  outline: none;
+  min-width: 0;
+  flex: 1;
+}
+
+input:focus, select:focus {
+  border-color: var(--purple);
+}
+
+input::placeholder { color: #75809e; }
+
+select option { background: #151b30; }
+
+.btn {
+  background: linear-gradient(110deg,#9875ff,#694bd2);
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 18px;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+
+.btn-secondary {
+  background: #232c4a;
+  border: 1px solid #38446b;
+  border-radius: 9px;
+  padding: 13px 16px;
+  color: #dce2f7;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.btn-secondary:hover { background: #2d385d; }
+
+.full { width: 100%; }
+
+.form-msg {
+  min-height: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cyan);
+}
+
+.form-msg.error { color: #ff8caa; }
+
+.recommendation {
+  background: linear-gradient(135deg,#25204b,#172641);
+  border: 1px solid rgba(152,117,255,.25);
+  border-radius: 14px;
+  padding: 20px;
+  line-height: 1.8;
+  color: #d9d9f5;
+  font-size: 13px;
+}
+
+.recommendation .bulb {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.progress {
+  height: 10px;
+  border-radius: 20px;
+  background: #29314a;
+  overflow: hidden;
+  margin: 16px 0 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg,#9875ff,#55d6d1);
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.category-item { margin-top: 19px; }
+
+.category-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 10px;
+}
+
+.category-row span:last-child { color: #c8cde0; }
+
+.cat-track {
+  height: 6px;
+  background: #29314a;
+  border-radius: 10px;
+  margin-top: 9px;
+  overflow: hidden;
+}
+
+.cat-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#9875ff,#55d6d1);
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr auto auto auto;
+  gap: 12px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+
+.filter-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 16px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pill {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: #292044;
+  color: #c4b3ff;
+  font-size: 11px;
+}
+
+.delete {
+  background: #392033;
+  color: #ff8caa;
+  border: 0;
+  padding: 7px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.delete:hover { background: #4d2944; }
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+
+.footer {
+  text-align: center;
+  color: #66708d;
+  font-size: 12px;
+  padding: 30px 0 10px;
+}
+
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 999;
+  max-width: 360px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #1b2340;
+  border: 1px solid rgba(85,214,209,.35);
+  color: #e9fffd;
+  font-size: 13px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.35);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.error {
+  background: #341b2b;
+  border-color: rgba(255,117,142,.45);
+  color: #ffd6de;
+}
+
+@media(max-width:1100px) {
+  .filter-bar { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width:900px) {
+  .sidebar { width: 190px; }
+  .main { padding: 24px; }
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .two-col, .equal-col { grid-template-columns: 1fr; }
+}
+
+@media(max-width:600px) {
+  .app { display: block; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 12px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { margin: 0 0 10px; font-size: 21px; }
+  .nav-title { display: none; }
+  .nav-link { display: inline-block; padding: 8px 10px; margin: 2px; font-size: 12px; }
+  .main { padding: 18px 14px; }
+  .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 22px; }
+  h1 { font-size: 24px; }
+  .date-label { display: none; }
+  .grid { grid-template-columns: 1fr; }
+  .form { flex-direction: column; }
+  .form input, .form select, .form button { width: 100%; }
+  .filter-bar { grid-template-columns: 1fr; }
+  .top-actions { width: 100%; justify-content: space-between; }
+  .toast { left: 14px; right: 14px; bottom: 14px; max-width: none; }
+}
+
+.auth-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(152,117,255,.16), transparent 32%),
+    radial-gradient(circle at 85% 85%, rgba(85,214,209,.10), transparent 30%),
+    var(--bg);
+}
+.auth-card {
+  width: min(440px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.28);
+}
+.auth-logo {
+  font: 800 28px 'Outfit', sans-serif;
+  margin-bottom: 8px;
+}
+.auth-logo span { color: var(--purple); }
+.auth-subtitle { color: var(--muted); font-size: 13px; line-height: 1.6; margin-bottom: 22px; }
+.auth-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.auth-tab {
+  flex: 1; padding: 11px; border-radius: 9px; cursor: pointer;
+  color: #a1abc7; background: #10172a; border: 1px solid #303a58; font-weight: 700;
+}
+.auth-tab.active { color: white; background: linear-gradient(110deg,#7353db,#533ca5); border-color: transparent; }
+.auth-form { display: grid; gap: 12px; }
+.auth-form label { display: grid; gap: 7px; color: #c5cbe0; font-size: 12px; }
+.auth-form input { width: 100%; flex: initial; }
+.auth-message { min-height: 18px; color: #ff8caa; font-size: 12px; line-height: 1.5; }
+.auth-help { margin-top: 16px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.top-actions { display: flex; align-items: center; gap: 12px; }
+.user-label { color: #c5cbe0; font-size: 12px; }
+.logout-btn {
+  background: #292044; color: #d7caff; border: 1px solid rgba(152,117,255,.25);
+  border-radius: 9px; padding: 10px 13px; cursor: pointer; font-weight: 700;
+}
+@media(max-width:600px) {
+  .auth-card { padding: 23px; }
+}
+
+.report-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 18px 0 22px;
+}
+.report-controls label { color: var(--muted); font-size: 12px; }
+.report-controls select {
+  min-width: 170px;
+  background: #10172a;
+  color: var(--text);
+  border: 1px solid #303a58;
+  border-radius: 9px;
+  padding: 10px 12px;
+  margin-left: 8px;
+}
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.report-stat {
+  background: #10172a;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.report-stat span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 8px; }
+.report-stat strong { font: 700 20px 'Outfit', sans-serif; }
+.report-chart {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  min-height: 190px;
+  padding: 18px 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.report-bar-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  height: 170px;
+  gap: 8px;
+}
+.report-bar-value { color: #c8cde0; font-size: 10px; text-align: center; }
+.report-bar {
+  width: min(34px, 75%);
+  min-height: 3px;
+  border-radius: 7px 7px 0 0;
+  background: linear-gradient(180deg,#55d6d1,#9875ff);
+}
+.report-bar-label { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.report-note { color: var(--muted); font-size: 12px; margin-top: 12px; line-height: 1.6; }
+.report-empty { color: var(--muted); text-align: center; padding: 34px 10px; font-size: 13px; }
+@media(max-width:600px) {
+  .report-stats { grid-template-columns: 1fr; }
+  .report-chart { gap: 5px; }
+  .report-bar-value { font-size: 9px; }
+  .report-bar-label { font-size: 9px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-screen" id="authScreen">
+  <section class="auth-card">
+    <div class="auth-logo">Spend<span>Wise.</span></div>
+    <p class="auth-subtitle">Your personal space to plan budgets and track everyday spending.</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="showLogin" type="button">Login</button>
+      <button class="auth-tab" id="showRegister" type="button">Register</button>
+    </div>
+
+    <form class="auth-form" id="loginForm">
+      <label>Email address
+        <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+      </label>
+      <label>Password
+        <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+      </label>
+      <button class="btn full" type="submit">Login to SpendWise</button>
+      <div class="auth-message" id="loginMessage"></div>
+    </form>
+
+    <form class="auth-form" id="registerForm" style="display:none">
+      <label>Your name
+        <input id="registerName" type="text" maxlength="60" placeholder="Enter your name" autocomplete="name" required>
+      </label>
+      <label>Email address
+        <input id="registerEmail" type="email" maxlength="254" placeholder="you@example.com" autocomplete="email" required>
+      </label>
+      <label>Password
+        <input id="registerPassword" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password" required>
+      </label>
+      <label>Confirm password
+        <input id="confirmPassword" type="password" minlength="8" placeholder="Enter password again" autocomplete="new-password" required>
+      </label>
+      <button class="btn full" type="submit">Create Account</button>
+      <div class="auth-message" id="registerMessage"></div>
+    </form>
+    <p class="auth-help">Use a password you have not used elsewhere. This local development version stores passwords as secure hashes, not plain text.</p>
+  </section>
+</div>
+
+<div class="app" id="mainApp" style="display:none">
+
+<aside class="sidebar">
+  <div class="logo">Spend<span>Wise.</span></div>
+
+  <div class="nav-title">WORKSPACE</div>
+  <a class="nav-link active" href="#dashboard">◫ &nbsp; Dashboard</a>
+  <a class="nav-link" href="#add-expense">＋ &nbsp; Add Expense</a>
+  <a class="nav-link" href="#transactions">▤ &nbsp; Transactions</a>
+  <a class="nav-link" href="#reports">▥ &nbsp; Monthly Reports</a>
+  <a class="nav-link" href="#account">⚙ &nbsp; Account & Security</a>
+</aside>
+
+<main class="main" id="dashboard">
+
+  <div class="topbar">
+    <div>
+      <h1>Financial Overview</h1>
+      <p class="subtitle">Welcome back! Here's your money summary.</p>
+    </div>
+    <div class="top-actions">
+      <span class="user-label" id="welcomeUser"></span>
+      <button class="logout-btn" id="logoutButton" type="button">Log out</button>
+      <div class="date-label" id="todayLabel"></div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="metric-top">
+        Monthly Budget
+        <div class="metric-icon">💳</div>
+      </div>
+      <div class="metric-value" id="budgetDisplay">₹0</div>
+      <div class="metric-foot">Your monthly spending limit</div>
+    </div>
+
+    <div class="card">
+      <div class="metric-top">
+        Total Spent
+        <div class="metric-icon">📉</div>
+      </div>
+      <div class="metric-value purple" id="spentDisplay">₹0</div>
+      <div class="metric-foot">Your spending this month</div>
+    </div>
+
+    <div class="card">
+      <div class="metric-top">
+        Available Balance
+        <div class="metric-icon">💰</div>
+      </div>
+      <div class="metric-value green" id="remainingDisplay">₹0</div>
+      <div class="metric-foot">Money remaining this month</div>
+    </div>
+
+  </div>
+
+  <h2 class="section-heading" id="add-expense">Manage Your Expenses</h2>
+
+  <section class="card">
+    <h3 style="font-size:16px;margin-bottom:18px;">＋ Add a new transaction</h3>
+
+    <form class="form" id="expenseForm">
+      <input id="expenseName" type="text" placeholder="What did you spend on?" maxlength="60" required>
+      <input id="expenseAmount" type="number" placeholder="Amount ₹" min="0.01" step="0.01" required>
+
+      <select id="expenseCategory" required>
+        <option value="">Choose category</option>
+        <option>Food</option>
+        <option>Tea & Snacks</option>
+        <option>Travel</option>
+        <option>Shopping</option>
+        <option>Education</option>
+        <option>Other</option>
+      </select>
+
+      <input id="expenseDate" type="date" required>
+      <button class="btn" type="submit">Add Expense +</button>
+    </form>
+  </section>
+
+  <h2 class="section-heading" id="budget">Budget & Insights</h2>
+
+  <div class="two-col">
+
+    <section class="card">
+      <h3 style="font-size:16px;margin-bottom:18px;">Monthly Budget Planner</h3>
+
+      <form class="form" id="budgetForm">
+        <input id="budgetInput" type="number" min="0" step="0.01" placeholder="Enter monthly budget ₹" required>
+        <button class="btn" type="submit">Update Budget</button>
+      </form>
+
+      <div style="margin-top:27px;">
+        <div class="progress-info">
+          <span>Budget utilization</span>
+          <strong id="progressText">0%</strong>
+        </div>
+        <div class="progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-info">
+          <span id="spentProgress">₹0 spent</span>
+          <span id="totalProgress">₹0 budget</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="font-size:16px;margin-bottom:16px;">✦ Smart Recommendation</h3>
+      <div class="recommendation">
+        <div class="bulb">💡</div>
+        <div id="recommendation">
+          Set your monthly budget to receive personalized spending suggestions.
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <h2 class="section-heading" id="analytics">Spending Breakdown</h2>
+
+  <section class="card">
+    <h3 style="font-size:16px;margin-bottom:8px;">Where does your money go?</h3>
+    <p class="subtitle">Category-wise spending for the current month</p>
+    <div id="categoryBreakdown"></div>
+  </section>
+
+  <h2 class="section-heading" id="reports">Monthly Reports & Analytics</h2>
+
+  <section class="card">
+    <div>
+      <h3 style="font-size:16px;margin-bottom:7px;">Your spending over time</h3>
+      <p class="subtitle">Choose a month to review your expenses and compare recent months.</p>
+    </div>
+
+    <div class="report-controls">
+      <label for="reportMonth">Select month
+        <select id="reportMonth"></select>
+      </label>
+      <span class="subtitle" id="reportMonthLabel"></span>
+    </div>
+
+    <div class="report-stats">
+      <div class="report-stat">
+        <span>Total spent</span>
+        <strong id="reportTotal">₹0.00</strong>
+      </div>
+      <div class="report-stat">
+        <span>Transactions</span>
+        <strong id="reportCount">0</strong>
+      </div>
+      <div class="report-stat">
+        <span>Average per transaction</span>
+        <strong id="reportAverage">₹0.00</strong>
+      </div>
+    </div>
+
+    <h3 style="font-size:14px;margin-bottom:5px;">Last 6 months</h3>
+    <div class="report-chart" id="monthlyChart"></div>
+    <p class="report-note" id="reportInsight">Your monthly comparison will appear here when you add expenses.</p>
+  </section>
+
+  <h2 class="section-heading" id="transactions">Recent Transactions</h2>
+
+  <section class="card">
+    <div class="filter-bar">
+      <input id="searchInput" type="search" placeholder="Search expense name (e.g., Tea)">
+      <select id="categoryFilter">
+        <option value="">All categories</option>
+        <option>Food</option>
+        <option>Tea & Snacks</option>
+        <option>Travel</option>
+        <option>Shopping</option>
+        <option>Education</option>
+        <option>Other</option>
+      </select>
+      <input id="fromDateFilter" type="date" title="From date">
+      <input id="toDateFilter" type="date" title="To date">
+      <button class="btn-secondary" id="clearFiltersBtn" type="button">Clear Filters</button>
+      <button class="btn" id="exportCsvBtn" type="button">Export CSV</button>
+      <button class="btn" id="exportXlsxBtn" type="button">Export Excel</button>
+    </div>
+
+    <div class="filter-meta">
+      <span id="filterSummary">Showing current month transactions</span>
+      <span id="filteredTotal">Filtered total: ₹0.00</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Expense</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="expenseTable"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="emptyMessage">No transactions yet. Add your first expense!</div>
+  </section>
+
+  <h2 class="section-heading" id="account">Account & Security</h2>
+
+  <div class="equal-col">
+    <section class="card">
+      <h3 style="font-size:16px;margin-bottom:16px;">Profile Details</h3>
+      <form class="stacked-form" id="profileForm">
+        <label>Full name
+          <input id="profileName" type="text" maxlength="60" placeholder="Your name" required>
+        </label>
+        <label>Email address
+          <input id="profileEmail" type="email" maxlength="254" placeholder="you@example.com" required>
+        </label>
+        <button class="btn" type="submit">Save Profile</button>
+        <div class="form-msg" id="profileMessage"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3 style="font-size:16px;margin-bottom:16px;">Change Password</h3>
+      <form class="stacked-form" id="passwordForm">
+        <label>Current password
+          <input id="currentPassword" type="password" placeholder="Enter current password" autocomplete="current-password" required>
+        </label>
+        <label>New password
+          <input id="newPassword" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="new-password" required>
+        </label>
+        <label>Confirm new password
+          <input id="confirmNewPassword" type="password" minlength="8" placeholder="Re-enter new password" autocomplete="new-password" required>
+        </label>
+        <button class="btn" type="submit">Update Password</button>
+        <div class="form-msg" id="passwordMessage"></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="footer">
+    SpendWise © 2026 · Make every rupee count.
+  </div>
+
+</main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+let budget = 0;
+let expenses = [];
+let currentUser = null;
+let csrfToken = "";
+let toastTimer = null;
+
+const filters = {
+  search: "",
+  category: "",
+  fromDate: "",
+  toDate: ""
+};
+
+const today = new Date();
+const monthKey =
+  today.getFullYear() + "-" +
+  String(today.getMonth() + 1).padStart(2, "0");
+
+const money = amount =>
+  "₹" + Number(amount).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+function showToast(message, type = "success") {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.className = "toast show" + (type === "error" ? " error" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.className = "toast" + (type === "error" ? " error" : "");
+  }, 3200);
+}
+
+function setFormMessage(id, text, isError = false) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.className = "form-msg" + (isError ? " error" : "");
+}
+
+function populateProfileForm(user) {
+  document.getElementById("profileName").value = user.name || "";
+  document.getElementById("profileEmail").value = user.email || "";
+}
+
+document.getElementById("todayLabel").textContent =
+  today.toLocaleDateString("en-IN", {
+    day: "numeric", month: "short", year: "numeric"
+  });
+
+document.getElementById("expenseDate").value =
+  today.toLocaleDateString("en-CA");
+
+async function apiRequest(url, options = {}) {
+  const method = (options.method || "GET").toUpperCase();
+  const headers = {
+    "Content-Type": "application/json",
+    ...(options.headers || {})
+  };
+  if (method !== "GET" && method !== "HEAD" && csrfToken) {
+    headers["X-CSRF-Token"] = csrfToken;
+  }
+
+  const response = await fetch(url, {
+    credentials: "same-origin",
+    ...options,
+    method,
+    headers
+  });
+
+  let result = {};
+  try { result = await response.json(); } catch (_) {}
+
+  if (result && typeof result.csrf_token === "string" && result.csrf_token) {
+    csrfToken = result.csrf_token;
+  }
+
+  if (!response.ok) {
+    throw new Error(result.error || "Something went wrong. Please try again.");
+  }
+  return result;
+}
+
+function showAuth(mode) {
+  const loginMode = mode === "login";
+  document.getElementById("loginForm").style.display = loginMode ? "grid" : "none";
+  document.getElementById("registerForm").style.display = loginMode ? "none" : "grid";
+  document.getElementById("showLogin").classList.toggle("active", loginMode);
+  document.getElementById("showRegister").classList.toggle("active", !loginMode);
+  document.getElementById("loginMessage").textContent = "";
+  document.getElementById("registerMessage").textContent = "";
+}
+
+function showDashboard(user) {
+  currentUser = user;
+  document.getElementById("authScreen").style.display = "none";
+  document.getElementById("mainApp").style.display = "flex";
+  document.getElementById("welcomeUser").textContent = "Hi, " + user.name;
+  populateProfileForm(user);
+  loadData();
+}
+
+function showLoginScreen() {
+  currentUser = null;
+  budget = 0;
+  expenses = [];
+  clearFilters(false);
+  setFormMessage("profileMessage", "");
+  setFormMessage("passwordMessage", "");
+  document.getElementById("mainApp").style.display = "none";
+  document.getElementById("authScreen").style.display = "grid";
+  showAuth("login");
+}
+
+document.getElementById("showLogin").addEventListener("click", () => showAuth("login"));
+document.getElementById("showRegister").addEventListener("click", () => showAuth("register"));
+
+document.getElementById("registerForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = document.getElementById("registerName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("registerMessage");
+
+  if (password.length < 8) {
+    message.textContent = "Password must contain at least 8 characters.";
+    return;
+  }
+  if (password !== confirm) {
+    message.textContent = "Passwords do not match.";
+    return;
+  }
+
+  try {
+    const result = await apiRequest("/api/register", {
+      method: "POST",
+      body: JSON.stringify({ name, email, password })
+    });
+    showDashboard(result.user);
+    showToast("Account created. Welcome to SpendWise!");
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const message = document.getElementById("loginMessage");
+
+  try {
+    const result = await apiRequest("/api/login", {
+      method: "POST",
+      body: JSON.stringify({
+        email: document.getElementById("loginEmail").value.trim(),
+        password: document.getElementById("loginPassword").value
+      })
+    });
+    showDashboard(result.user);
+    showToast("Welcome back, " + result.user.name + "!");
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  try {
+    await apiRequest("/api/logout", { method: "POST" });
+    showLoginScreen();
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+});
+
+document.getElementById("profileForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = document.getElementById("profileName").value.trim();
+  const email = document.getElementById("profileEmail").value.trim();
+
+  if (!name || !email) {
+    setFormMessage("profileMessage", "Please enter both your name and email.", true);
+    return;
+  }
+
+  try {
+    const result = await apiRequest("/api/profile", {
+      method: "PUT",
+      body: JSON.stringify({ name, email })
+    });
+    currentUser = result.user;
+    document.getElementById("welcomeUser").textContent = "Hi, " + result.user.name;
+    populateProfileForm(result.user);
+    setFormMessage("profileMessage", "Profile updated successfully.");
+    showToast("Profile updated.");
+  } catch (error) {
+    setFormMessage("profileMessage", error.message, true);
+    showToast(error.message, "error");
+  }
+});
+
+document.getElementById("passwordForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const currentPassword = document.getElementById("currentPassword").value;
+  const newPassword = document.getElementById("newPassword").value;
+  const confirmNewPassword = document.getElementById("confirmNewPassword").value;
+
+  if (newPassword.length < 8) {
+    setFormMessage("passwordMessage", "New password must contain at least 8 characters.", true);
+    return;
+  }
+  if (newPassword !== confirmNewPassword) {
+    setFormMessage("passwordMessage", "New passwords do not match.", true);
+    return;
+  }
+
+  try {
+    await apiRequest("/api/change-password", {
+      method: "PUT",
+      body: JSON.stringify({
+        current_password: currentPassword,
+        new_password: newPassword
+      })
+    });
+    e.target.reset();
+    setFormMessage("passwordMessage", "Password updated successfully.");
+    showToast("Password changed.");
+  } catch (error) {
+    setFormMessage("passwordMessage", error.message, true);
+    showToast(error.message, "error");
+  }
+});
+
+async function loadData() {
+  try {
+    const data = await apiRequest("/api/dashboard-data");
+    budget = Number(data.budget) || 0;
+    expenses = Array.isArray(data.expenses) ? data.expenses : [];
+    updateDashboard();
+  } catch (error) {
+    if (error.message === "Please log in first.") {
+      showLoginScreen();
+    } else {
+      showToast(error.message, "error");
+    }
+  }
+}
+
+document.getElementById("budgetForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const value = Number(document.getElementById("budgetInput").value);
+  if (!Number.isFinite(value) || value < 0) {
+    showToast("Enter a valid budget.", "error");
+    return;
+  }
+
+  try {
+    await apiRequest("/api/budget", {
+      method: "PUT",
+      body: JSON.stringify({ amount: value })
+    });
+    budget = value;
+    document.getElementById("budgetInput").value = "";
+    updateDashboard();
+    showToast("Monthly budget updated.");
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+});
+
+document.getElementById("expenseForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = document.getElementById("expenseName").value.trim();
+  const amount = Number(document.getElementById("expenseAmount").value);
+  const category = document.getElementById("expenseCategory").value;
+  const date = document.getElementById("expenseDate").value;
+
+  if (!name || !Number.isFinite(amount) || amount <= 0 || !category || !date) {
+    showToast("Please fill all fields correctly.", "error");
+    return;
+  }
+
+  try {
+    await apiRequest("/api/expenses", {
+      method: "POST",
+      body: JSON.stringify({ name, amount, category, date })
+    });
+    await loadData();
+    e.target.reset();
+    document.getElementById("expenseDate").value = today.toLocaleDateString("en-CA");
+    showToast("Expense added.");
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+});
+
+async function deleteExpense(id) {
+  if (!confirm("Delete this transaction?")) return;
+  try {
+    await apiRequest("/api/expenses/" + id, { method: "DELETE" });
+    await loadData();
+    showToast("Expense deleted.");
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+}
+
+function hasActiveFilters() {
+  return Boolean(filters.search || filters.category || filters.fromDate || filters.toDate);
+}
+
+function clearFilters(shouldRender = true) {
+  filters.search = "";
+  filters.category = "";
+  filters.fromDate = "";
+  filters.toDate = "";
+
+  const searchEl = document.getElementById("searchInput");
+  const catEl = document.getElementById("categoryFilter");
+  const fromEl = document.getElementById("fromDateFilter");
+  const toEl = document.getElementById("toDateFilter");
+
+  if (searchEl) searchEl.value = "";
+  if (catEl) catEl.value = "";
+  if (fromEl) fromEl.value = "";
+  if (toEl) toEl.value = "";
+
+  if (shouldRender && currentUser) {
+    updateDashboard();
+  }
+}
+
+function getFilteredExpenses(monthlyExpenses) {
+  const active = hasActiveFilters();
+  const pool = active ? expenses : monthlyExpenses;
+  const query = filters.search.trim().toLowerCase();
+
+  return pool
+    .filter(item => {
+      if (query && !String(item.name || "").toLowerCase().includes(query)) {
+        return false;
+      }
+      if (filters.category && item.category !== filters.category) {
+        return false;
+      }
+      if (filters.fromDate && String(item.date) < filters.fromDate) {
+        return false;
+      }
+      if (filters.toDate && String(item.date) > filters.toDate) {
+        return false;
+      }
+      return true;
+    })
+    .slice()
+    .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+}
+
+function buildExportUrl(endpoint) {
+  const params = new URLSearchParams();
+  if (filters.search.trim()) params.set("search", filters.search.trim());
+  if (filters.category) params.set("category", filters.category);
+  if (filters.fromDate) params.set("from_date", filters.fromDate);
+  if (filters.toDate) params.set("to_date", filters.toDate);
+  const qs = params.toString();
+  return qs ? `${endpoint}?${qs}` : endpoint;
+}
+
+document.getElementById("exportCsvBtn").addEventListener("click", () => {
+  window.location.href = buildExportUrl("/api/export/csv");
+  showToast("Downloading CSV export...");
+});
+
+document.getElementById("exportXlsxBtn").addEventListener("click", () => {
+  window.location.href = buildExportUrl("/api/export/xlsx");
+  showToast("Downloading Excel export...");
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  filters.search = e.target.value;
+  updateDashboard();
+});
+document.getElementById("categoryFilter").addEventListener("change", e => {
+  filters.category = e.target.value;
+  updateDashboard();
+});
+document.getElementById("fromDateFilter").addEventListener("change", e => {
+  filters.fromDate = e.target.value;
+  updateDashboard();
+});
+document.getElementById("toDateFilter").addEventListener("change", e => {
+  filters.toDate = e.target.value;
+  updateDashboard();
+});
+document.getElementById("clearFiltersBtn").addEventListener("click", () => clearFilters(true));
+
+document.querySelectorAll(".nav-link").forEach(link => {
+  link.addEventListener("click", () => {
+    document.querySelectorAll(".nav-link").forEach(item => item.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+
+function monthLabel(key) {
+  const [year, month] = key.split("-").map(Number);
+  return new Date(year, month - 1, 1).toLocaleDateString("en-IN", {
+    month: "short", year: "numeric"
+  });
+}
+
+function getMonthKey(dateValue) {
+  return String(dateValue || "").slice(0, 7);
+}
+
+function renderReports() {
+  const selector = document.getElementById("reportMonth");
+  if (!selector) return;
+
+  const monthKeys = [...new Set(expenses.map(item => getMonthKey(item.date)).filter(Boolean))].sort().reverse();
+  const currentKey = monthKey;
+  const selectedBefore = selector.value;
+
+  const availableKeys = [...new Set([currentKey, ...monthKeys])].sort().reverse();
+  selector.innerHTML = "";
+
+  availableKeys.forEach(key => {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = monthLabel(key);
+    selector.appendChild(option);
+  });
+
+  if (availableKeys.includes(selectedBefore)) selector.value = selectedBefore;
+  else selector.value = currentKey;
+
+  renderSelectedReport();
+}
+
+function renderSelectedReport() {
+  const selector = document.getElementById("reportMonth");
+  if (!selector) return;
+
+  const selectedKey = selector.value || monthKey;
+  const selectedExpenses = expenses.filter(item => getMonthKey(item.date) === selectedKey);
+  const total = selectedExpenses.reduce((sum, item) => sum + Number(item.amount), 0);
+  const count = selectedExpenses.length;
+  const average = count ? total / count : 0;
+
+  document.getElementById("reportMonthLabel").textContent = monthLabel(selectedKey);
+  document.getElementById("reportTotal").textContent = money(total);
+  document.getElementById("reportCount").textContent = String(count);
+  document.getElementById("reportAverage").textContent = money(average);
+
+  const chart = document.getElementById("monthlyChart");
+  chart.innerHTML = "";
+
+  const now = new Date();
+  const monthTotals = [];
+  for (let offset = 5; offset >= 0; offset--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+    const key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+    const monthTotal = expenses
+      .filter(item => getMonthKey(item.date) === key)
+      .reduce((sum, item) => sum + Number(item.amount), 0);
+
+    monthTotals.push({
+      key,
+      label: d.toLocaleDateString("en-IN", { month: "short" }),
+      total: monthTotal
+    });
+  }
+
+  const maxValue = Math.max(...monthTotals.map(item => item.total), 1);
+
+  monthTotals.forEach(item => {
+    const wrap = document.createElement("div");
+    wrap.className = "report-bar-wrap";
+
+    const value = document.createElement("span");
+    value.className = "report-bar-value";
+    value.textContent = item.total ? money(item.total) : "—";
+
+    const bar = document.createElement("div");
+    bar.className = "report-bar";
+    bar.style.height = Math.max(item.total ? (item.total / maxValue) * 112 : 3, 3) + "px";
+    bar.title = monthLabel(item.key) + ": " + money(item.total);
+
+    const label = document.createElement("span");
+    label.className = "report-bar-label";
+    label.textContent = item.label;
+
+    wrap.append(value, bar, label);
+    chart.appendChild(wrap);
+  });
+
+  const insight = document.getElementById("reportInsight");
+  if (count === 0) {
+    insight.textContent = "No expenses recorded for " + monthLabel(selectedKey) + ". Add expenses to build your report.";
+  } else {
+    const highest = monthTotals.reduce((best, item) => item.total > best.total ? item : best, monthTotals[0]);
+    insight.textContent = "You recorded " + count + " transaction(s) in " +
+      monthLabel(selectedKey) + ". Your highest-spending month in the six-month chart is " +
+      monthLabel(highest.key) + " at " + money(highest.total) + ".";
+  }
+}
+
+document.getElementById("reportMonth").addEventListener("change", renderSelectedReport);
+
+function updateDashboard() {
+  const monthly = expenses.filter(item => String(item.date).startsWith(monthKey));
+  const total = monthly.reduce((sum, item) => sum + Number(item.amount), 0);
+  const remaining = budget - total;
+
+  document.getElementById("budgetDisplay").textContent = money(budget);
+  document.getElementById("spentDisplay").textContent = money(total);
+  document.getElementById("remainingDisplay").textContent = money(remaining);
+  document.getElementById("remainingDisplay").className =
+    "metric-value " + (remaining < 0 ? "red" : "green");
+
+  const percentage = budget > 0 ? total / budget * 100 : 0;
+  document.getElementById("progressText").textContent = percentage.toFixed(1) + "%";
+  document.getElementById("progressBar").style.width = Math.min(percentage, 100) + "%";
+  document.getElementById("spentProgress").textContent = money(total) + " spent";
+  document.getElementById("totalProgress").textContent = money(budget) + " budget";
+
+  const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+  const daysLeft = daysInMonth - today.getDate() + 1;
+  let advice;
+  if (budget <= 0) {
+    advice = "Set your monthly budget first. Then I'll calculate how much you can spend daily.";
+  } else if (remaining < 0) {
+    advice = "⚠️ You've exceeded your budget by " + money(Math.abs(remaining)) +
+      ". Try to reduce unnecessary expenses.";
+  } else {
+    advice = "You have " + money(remaining) + " available for the rest of this month. With " +
+      daysLeft + " days remaining, your recommended daily spending is " +
+      money(remaining / daysLeft) + ".";
+  }
+  document.getElementById("recommendation").textContent = advice;
+
+  const categories = {};
+  monthly.forEach(item => {
+    categories[item.category] = (categories[item.category] || 0) + Number(item.amount);
+  });
+
+  const breakdown = document.getElementById("categoryBreakdown");
+  breakdown.innerHTML = "";
+  const sorted = Object.entries(categories).sort((a, b) => b[1] - a[1]);
+
+  if (sorted.length === 0) {
+    breakdown.innerHTML = '<div class="empty">Your category analysis will appear here after adding expenses.</div>';
+  } else {
+    sorted.forEach(([category, amount]) => {
+      const percent = total > 0 ? amount / total * 100 : 0;
+      const item = document.createElement("div");
+      item.className = "category-item";
+      const row = document.createElement("div");
+      row.className = "category-row";
+      const name = document.createElement("span");
+      name.textContent = category;
+      const value = document.createElement("span");
+      value.textContent = money(amount) + " (" + percent.toFixed(1) + "%)";
+      row.append(name, value);
+      const track = document.createElement("div");
+      track.className = "cat-track";
+      const fill = document.createElement("div");
+      fill.className = "cat-fill";
+      fill.style.width = percent + "%";
+      track.appendChild(fill);
+      item.append(row, track);
+      breakdown.appendChild(item);
+    });
+  }
+
+  const activeFilters = hasActiveFilters();
+  const visibleExpenses = getFilteredExpenses(monthly);
+  const filteredSum = visibleExpenses.reduce((sum, item) => sum + Number(item.amount), 0);
+
+  document.getElementById("filterSummary").textContent = activeFilters
+    ? `Showing ${visibleExpenses.length} matching transaction(s) across all dates`
+    : `Showing ${visibleExpenses.length} transaction(s) for ${monthLabel(monthKey)}`;
+  document.getElementById("filteredTotal").textContent = "Filtered total: " + money(filteredSum);
+
+  const table = document.getElementById("expenseTable");
+  table.innerHTML = "";
+  const emptyEl = document.getElementById("emptyMessage");
+  emptyEl.style.display = visibleExpenses.length ? "none" : "block";
+  emptyEl.textContent = activeFilters
+    ? "No transactions match your current filters."
+    : "No transactions yet. Add your first expense!";
+
+  visibleExpenses.forEach(item => {
+    const row = document.createElement("tr");
+    const name = document.createElement("td");
+    name.textContent = item.name;
+    const category = document.createElement("td");
+    const pill = document.createElement("span");
+    pill.className = "pill";
+    pill.textContent = item.category;
+    category.appendChild(pill);
+    const date = document.createElement("td");
+    date.textContent = item.date;
+    const amount = document.createElement("td");
+    amount.textContent = money(Number(item.amount));
+    const action = document.createElement("td");
+    const btn = document.createElement("button");
+    btn.className = "delete";
+    btn.textContent = "Delete";
+    btn.addEventListener("click", () => deleteExpense(item.id));
+    action.appendChild(btn);
+    row.append(name, category, date, amount, action);
+    table.appendChild(row);
+  });
+
+  renderReports();
+}
+
+async function checkSession() {
+  try {
+    const result = await apiRequest("/api/me");
+    if (result.user) showDashboard(result.user);
+    else showLoginScreen();
+  } catch (_) {
+    showLoginScreen();
+  }
+}
+
+checkSession();
+</script>
+
+</body>
+</html>
